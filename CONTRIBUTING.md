@@ -7,7 +7,7 @@
 ## 先跑起来
 
 ```bash
-git clone <仓库地址>
+git clone https://github.com/laihamafangyanhua/data-ledger.git
 cd data-ledger
 npm install
 npm start          # 起服务 + 界面

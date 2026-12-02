@@ -137,7 +137,7 @@
 ### 从源码跑
 
 ```bash
-git clone <本仓库地址> data-ledger
+git clone https://github.com/laihamafangyanhua/data-ledger.git
 cd data-ledger
 npm install          # 只装开发依赖（Electron / 打包工具），运行时零依赖
 npm start            # 起本地服务 + 开窗口
