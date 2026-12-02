@@ -494,7 +494,8 @@ test('关于卡：开源门面 —— 不再写"防伪标识"，改成欢迎 + �
   assert.doesNotMatch(html, /防伪标识|不是正品/, '"防伪"那套话要拿掉');
   assert.match(html, /开源/, '要说清这是开源的');
   assert.match(html, /欢迎/, '要欢迎大家用');
-  assert.match(html, /GitHub|仓库/, '要交代仓库');
+  // 地址没填时写"仓库整理中"；填了就直接渲染成 github.com/... 的外链，所以要连小写也算
+  assert.match(html, /GitHub|仓库|github\.com/i, '要交代仓库');
   assert.match(html, /about-joke/, '要开个玩笑（用户原话："开个玩笑什么的"）');
   assert.match(html, /<span>作者<\/span>/);
   assert.match(html, /数据不出本机/, '要强调隐私');
@@ -560,9 +561,19 @@ test('大模型：模型列表用当前输入框的 Key 验证，保存后显示
 });
 
 test('关于卡：GITHUB_URL 填了就变成可点的外链，没填就说"整理中"', () => {
-  const noUrl = aboutCard();
-  assert.match(noUrl, /仓库整理中/);
-  assert.doesNotMatch(noUrl, /href="https:\/\/github/, '没填地址不能编一个');
+  const html = aboutCard();
+  const url = views.GITHUB_URL;
+  if (!url) {
+    // 还没定仓库地址：不能编一个链接出来，必须老实写"整理中"
+    assert.match(html, /仓库整理中/);
+    assert.doesNotMatch(html, /href="https:\/\/github/, '没填地址不能编一个');
+  } else {
+    // 地址定了：必须真的变成可点的外链，且不能还留着"整理中"
+    assert.ok(html.includes(`href="${url}"`), 'GITHUB_URL 填了就要是可点的外链');
+    assert.match(html, /target="_blank"/, '外链要新窗口打开');
+    assert.match(html, /rel="noopener"/, '外链要带 noopener');
+    assert.doesNotMatch(html, /仓库整理中/, '地址填了就不该再说整理中');
+  }
 });
 
 test('关于卡：显示版本和数据位置（从 /api/status 来），缺省时用破折号兜底', () => {
