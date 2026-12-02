@@ -65,6 +65,8 @@
 > 为什么做五套？说实话，是因为我受不了每天看同一张脸。
 > 但做着做着就较真了——每套都得有自己的令牌表、形状规范和动效曲线，缺一个都不算"一套"。
 
+<p align="center"><img src="docs/screenshots/06-theme-switcher.png" alt="主题切换菜单，每个主题带自己的色板预览" width="880"></p>
+
 ### 新野兽派（默认）
 
 奶油纸底、黑实线框、零模糊硬阴影，所有东西都像用马克笔和印章做出来的。四支高饱和色只在刀刃上用：主数字卡、环比标签、平台色条。
@@ -81,11 +83,15 @@
 
 四角那 8×8 的角标不是图片，是四层 CSS 渐变拼的。所以悬停提亮时只能用 `background-color`——写 `background` 简写会把角标刷没（这个坑我真踩过）。
 
+<p align="center"><img src="docs/screenshots/02-pixel.png" alt="像素动漫风主题的总览页" width="880"><br><sub>像素动漫风：夜紫底 + 白 4px 边 + 金币黄高亮</sub></p>
+
 ### 粘土软糖
 
 去描边、白→奶油渐变、大圆角、四段阴影同时表达"体积"和"光"。动效是 300ms 弹簧曲线，按下去有回弹。
 
 悬停分两种：大卡浮起来，影子换成同色系玫粉（黑影子压在奶油底上会发脏）；小卡反过来**按下去**，阴影翻成内凹。还有一层 220px 暖粉柔光，跟着指针在卡面上移动。
+
+<p align="center"><img src="docs/screenshots/03-clay.png" alt="粘土软糖主题的总览页" width="880"><br><sub>粘土软糖：大圆角 + 四段柔影 + 奶油渐变</sub></p>
 
 ### 量化线场
 
@@ -93,13 +99,15 @@
 
 悬停时浮起并锁一圈 1px 电蓝，同时一条竖线跟 x、一条横线跟 y，在卡面上画出一个准星。像被检测框选中。
 
+<p align="center"><img src="docs/screenshots/04-lines.png" alt="量化线场主题的总览页" width="880"><br><sub>量化线场：纸面竖线底纹 + 衬线标题 + 胶囊按钮</sub></p>
+
 ### 新拟物派
 
 所有表面同色 `#e0e5ec`，层级**只能**由阴影承担。这是新拟物的命门：表面只要有深浅差，就不是新拟物了。
 
 悬停最花心思：让光源跟着指针走。白光跟指针，冷灰影永远镜像在正对面（`calc(100% - var(--mx))`）——一明一暗加起来才是同一颗光源，位置一错就穿帮。
 
-<p align="center"><img src="docs/screenshots/06-theme-switcher.png" alt="主题切换菜单，每个主题带自己的色板预览" width="880"></p>
+<p align="center"><img src="docs/screenshots/05-neu.png" alt="新拟物派主题的总览页" width="880"><br><sub>新拟物派：同色表面，凹凸只靠双向阴影</sub></p>
 
 > 五套主题的完整设计规范（令牌表、形状、动效、如何新增一套）在 **[docs/themes.md](docs/themes.md)**。
 
