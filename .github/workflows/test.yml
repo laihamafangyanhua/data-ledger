@@ -1,0 +1,37 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    # 这个项目只在 Windows 上验证过（采集走 CDP 连本机 Chrome、打包产物是 exe）。
+    # 换到 Linux 需要自己补 Chrome 路径与数据目录的适配，所以这里就跑 windows-latest。
+    runs-on: windows-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # electron 体积大，但测试本身不依赖它（node:test 全在纯函数层）
+      - run: npm ci
+        timeout-minutes: 10
+
+      - name: 跑全部测试
+        run: npm test
+
+      - name: 语法自检（防止 .mjs 里的低级错误漏过）
+        run: |
+          node --check src/main.mjs
+          node --check src/server.mjs
+          node --check electron/main.mjs
+        shell: bash

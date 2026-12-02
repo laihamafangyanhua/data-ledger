@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="抖音、小红书、公众号、视频号的本地数据账房：只做数据分析，不做发布">
+  <!-- 品牌署名：窗口 / 标签页图标就是「糖果城的小母牛」的 logo -->
+  <link rel="icon" type="image/jpeg" href="/ui/assets/logo.jpg">
+  <link rel="apple-touch-icon" href="/ui/assets/logo.jpg">
+  <title>数据账房 · 糖果城的小母牛</title>
+  <link rel="stylesheet" href="/ui/style.css">
+  <!--
+    这段内联脚本只为防「闪一下默认配色」：在 CSS 加载前先把主题写进 <html data-theme>。
+    来源有两个：URL 上的 ?theme=brutal|pixel|clay|lines|neu（临时预览 / 截图用，不保存），
+    和上次在顶栏选过的主题（localStorage 的 ledger.theme）。都没有就用新野兽派。
+    五个主题：brutal 新野兽派（浅底）/ pixel 像素动漫风（深底）/ clay 粘土拟态（浅底）/ lines 量化线场（浅底）/ neu 新拟物派（浅底）。
+    只有 pixel 要让浏览器把原生控件（下拉框、滚动条）画成深色，所以顺带改 meta color-scheme。
+    必须放在 CSS 之后、且不能是 type=module / defer，否则会先画一帧再跳。
+    整个逻辑用 try/catch 包住，绝不能因为这段脚本报错让整页挂掉。
+  -->
+  <script>
+    try {
+      var THEMES = { brutal: 'light', pixel: 'dark', clay: 'light', lines: 'light', neu: 'light' };
+      var q = new URLSearchParams(location.search).get('theme');
+      var saved = localStorage.getItem('ledger.theme');
+      var theme = THEMES[q] !== undefined ? q : THEMES[saved] !== undefined ? saved : 'brutal';
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="color-scheme"]').content = THEMES[theme];
+    } catch (e) {
+      /* 隐私模式禁了 localStorage，忽略即可，走 CSS 默认的新野兽派 */
+      document.documentElement.dataset.theme = 'brutal';
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <div class="boot"><img src="/ui/assets/logo.jpg" alt="" width="48" height="48">加载中…</div>
+  </div>
+  <script type="module" src="/ui/app.js"></script>
+</body>
+</html>

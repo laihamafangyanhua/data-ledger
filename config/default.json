@@ -1,0 +1,30 @@
+{
+  "collect": {
+    "time": "08:30",
+    "platforms": ["douyin", "wechat", "xhs", "channels"],
+    "retentionDays": 1095,
+    "maxPages": 200,
+    "pageSettle": 20000
+  },
+  "chrome": {
+    "port": 9333,
+    "profile": "./data/chrome-profile"
+  },
+  "llm": {
+    "baseURL": "https://api.deepseek.com/v1",
+    "model": "deepseek-chat",
+    "maxContextChars": 3000,
+    "autoAnalyze": false
+  },
+  "backup": {
+    "dir": "./data/backups",
+    "keepDays": 30
+  },
+  "web": {
+    "port": 8788
+  },
+  "ui": {
+    "startMinimized": true,
+    "theme": "light"
+  }
+}

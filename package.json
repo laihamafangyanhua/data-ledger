@@ -1,0 +1,117 @@
+{
+  "name": "data-ledger",
+  "productName": "数据账房",
+  "version": "1.1.9",
+  "description": "国内多平台数据账房：抖音、小红书、公众号、视频号的数据分析工具",
+  "type": "module",
+  "license": "MIT",
+  "private": false,
+  "author": {
+    "name": "蓓多康信息服务部"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/REPLACE_ME/data-ledger.git"
+  },
+  "homepage": "https://github.com/REPLACE_ME/data-ledger#readme",
+  "bugs": {
+    "url": "https://github.com/REPLACE_ME/data-ledger/issues"
+  },
+  "keywords": [
+    "data-analytics",
+    "douyin",
+    "xiaohongshu",
+    "wechat",
+    "electron",
+    "local-first"
+  ],
+  "main": "electron/main.mjs",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "start:no-scheduler": "node src/main.mjs --no-scheduler",
+    "start:no-open": "node src/main.mjs --no-open",
+    "start:demo": "node scripts/start-demo.mjs",
+    "app": "electron electron/main.mjs",
+    "test": "node --test --test-concurrency=1 \"test/*.test.mjs\"",
+    "icon": "node scripts/make-ico.mjs build/icon.png build/icon.ico",
+    "calibrate:xhs": "node scripts/calibrate-xhs.mjs",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "45.0.0",
+    "electron-builder": "^26.18.0",
+    "png-to-ico": "^3.0.2",
+    "rcedit": "^5.0.1"
+  },
+  "build": {
+    "appId": "com.biocure.data-ledger",
+    "productName": "数据账房",
+    "copyright": "Copyright © 2026 蓓多康信息服务部",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "src/**/*",
+      "ui/**/*",
+      "config/default.json",
+      "package.json",
+      "!**/*.map",
+      "!**/*.test.mjs",
+      "!test/**/*",
+      "!.shots/**/*",
+      "!_archive/**/*",
+      "!deliverables/**/*",
+      "!build/**/*",
+      "!dist/**/*",
+      "!docs/**/*",
+      "!data/**/*",
+      "!.probe/**/*",
+      "!scripts/**/*"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "数据账房",
+      "uninstallDisplayName": "数据账房 ${version}",
+      "deleteAppDataOnUninstall": false,
+      "include": "build/installer.nsh",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "artifactName": "data-ledger-${version}-setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "data-ledger-${version}-portable.${ext}"
+    },
+    "compression": "maximum",
+    "npmRebuild": false
+  }
+}

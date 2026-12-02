@@ -1,0 +1,14 @@
+# 统一换行：仓库里一律 LF，检出时由 git 按平台转换
+* text=auto eol=lf
+
+# 这些是二进制，别让 git 去做 diff / 换行转换
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.exe binary
+*.db binary
+*.woff2 binary
+
+# 锁文件不参与代码审查的 diff，也不计入语言统计
+package-lock.json -diff linguist-generated=true

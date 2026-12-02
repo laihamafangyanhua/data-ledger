@@ -1,0 +1,45 @@
+# 依赖
+node_modules/
+
+# ---------------------------------------------------------------------------
+# 本地数据：采集结果、SQLite 库、浏览器登录态、备份
+# 这里装的是你自己账号的真实数据，属于个人隐私，永远不该进版本库
+# ---------------------------------------------------------------------------
+data/
+*.db
+*.db-shm
+*.db-wal
+chrome-profile/
+chrome-instance.json
+
+# 密钥：大模型 API Key 单独存 secret.json，不进 settings、更不进仓库
+secret.json
+**/secret.json
+.env
+.env.*
+config/config.json
+config/local.json
+
+# 构建产物（要发版请走 GitHub Releases，不要把 exe 提交进仓库）
+dist/
+release-*/
+green-*/
+*.asar
+
+# 开发期截图与临时目录
+.shots/
+.shots-*/
+.tmp-*/
+_archive/
+
+# 日志与系统垃圾
+*.log
+logs/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
