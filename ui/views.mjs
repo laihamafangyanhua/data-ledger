@@ -676,7 +676,7 @@ export function settingsPage({ SETTINGS, BACKUPS, STATUS }) {
  *
  * @param {object} [s] /api/status 里的东西：appVersion / dataDir
  */
-export const GITHUB_URL = ''; // 仓库地址定下来填这里，关于卡会自动变成可点的链接
+export const GITHUB_URL = 'https://github.com/laihamafangyanhua/data-ledger'; // 仓库地址定下来填这里，关于卡会自动变成可点的链接
 
 export function aboutCard(s = {}) {
   const version = s.appVersion || s.version || '—';

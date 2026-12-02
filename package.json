@@ -11,11 +11,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/REPLACE_ME/data-ledger.git"
+    "url": "https://github.com/laihamafangyanhua/data-ledger.git"
   },
-  "homepage": "https://github.com/REPLACE_ME/data-ledger#readme",
+  "homepage": "https://github.com/laihamafangyanhua/data-ledger#readme",
   "bugs": {
-    "url": "https://github.com/REPLACE_ME/data-ledger/issues"
+    "url": "https://github.com/laihamafangyanhua/data-ledger/issues"
   },
   "keywords": [
     "data-analytics",
